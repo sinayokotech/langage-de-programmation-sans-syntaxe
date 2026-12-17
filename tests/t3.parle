@@ -1,0 +1,29 @@
+# Électronique (simulée sur PC)
+port série à 115200 bauds
+led_rouge = 9
+broche led_rouge en sortie
+mettre la led en sortie
+broche 2 en entrée avec pullup
+broche A0 en entrée
+
+appuis = 0
+quand broche 2 passe à bas
+    appuis = appuis plus 1
+fin
+
+compteur = 0
+toutes les 200 ms
+    basculer la led
+fin
+
+répéter toujours
+    valeur = lire broche A0
+    lum = valeur divisé entièrement par 4
+    écrire lum sur broche led_rouge
+    si valeur est supérieur à 800 alors
+        jouer note 880 sur broche 8 pendant 100 ms
+    fin
+    augmenter compteur
+    si compteur est égal à 3 alors arrêter le programme
+    attendre 250 ms
+fin

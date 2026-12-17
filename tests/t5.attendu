@@ -1,0 +1,7 @@
+Robot(nom : R2, vitesse : 20, position : Point(x : 3, y : 0))
+20
+[12, 9]
+  [carte] broche 7 : ALLUMÉE (haut)
+a b|
+divisible
+vrai 2.5

@@ -1,0 +1,12 @@
+{
+  "si": { "prefix": "si", "body": ["si ${1:condition} alors", "\t$0", "fin"], "description": "Condition" },
+  "si sinon": { "prefix": "sisinon", "body": ["si ${1:condition} alors", "\t$2", "sinon", "\t$0", "fin"], "description": "Condition avec sinon" },
+  "pour": { "prefix": "pour", "body": ["pour ${1:i} de ${2:1} à ${3:10}", "\t$0", "fin"], "description": "Boucle pour" },
+  "pour chaque": { "prefix": "chaque", "body": ["pour chaque ${1:x} dans ${2:liste}", "\t$0", "fin"], "description": "Parcourir une liste" },
+  "tant que": { "prefix": "tant", "body": ["tant que ${1:condition}", "\t$0", "fin"], "description": "Boucle tant que" },
+  "fonction": { "prefix": "fonction", "body": ["fonction ${1:nom} prend ${2:x entier} renvoie ${3:entier}", "\t$0", "fin"], "description": "Fonction" },
+  "type": { "prefix": "type", "body": ["type ${1:Nom}", "\t${2:champ} est un ${3:entier}", "\t$0", "fin"], "description": "Type (objet)" },
+  "essayer": { "prefix": "essayer", "body": ["essayer", "\t$1", "sinon", "\técrire : erreur : {message d'erreur}", "fin"], "description": "Rattraper une erreur" },
+  "clignoter": { "prefix": "clignoter", "body": ["mettre la led en sortie", "répéter toujours", "\tallumer la led", "\tattendre ${1:500} ms", "\téteindre la led", "\tattendre ${1:500} ms", "fin"], "description": "Faire clignoter la LED" },
+  "toutes les": { "prefix": "toutes", "body": ["toutes les ${1:1} ${2:seconde}", "\t$0", "fin"], "description": "Tâche périodique" }
+}

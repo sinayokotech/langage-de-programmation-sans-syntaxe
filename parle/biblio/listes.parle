@@ -1,0 +1,71 @@
+# ============================================================
+#  Bibliothèque standard PARLE : listes
+#  utiliser "listes"
+# ============================================================
+
+# Liste des entiers de depart à arrivee : plage(1, 5) = [1, 2, 3, 4, 5]
+fonction plage prend depart entier, arrivee entier renvoie liste de entiers
+    r = liste vide de entiers
+    si depart est inférieur ou égal à arrivee alors
+        pour i de depart à arrivee
+            ajouter i à r
+        fin
+    fin
+    retourner r
+fin
+
+# Mélange (algorithme de Fisher-Yates)
+fonction melanger prend l liste de entiers renvoie liste de entiers
+    pour i de taille de l à 2 pas de -1
+        j = au hasard entre 1 et i
+        tmp = l[i]
+        l[i] = l[j]
+        l[j] = tmp
+    fin
+    retourner l
+fin
+
+fonction sans_doublons prend l liste de entiers renvoie liste de entiers
+    r = liste vide de entiers
+    pour chaque v dans l
+        si r ne contient pas v alors ajouter v à r
+    fin
+    retourner r
+fin
+
+fonction compter prend l liste de entiers, v entier renvoie entier
+    n = 0
+    pour chaque x dans l
+        si x est égal à v alors augmenter n
+    fin
+    retourner n
+fin
+
+# Médiane (accepte aussi une liste d'entiers)
+fonction mediane prend l liste de décimaux renvoie décimal
+    vérifier l n'est pas vide sinon "mediane : la liste est vide"
+    trier l
+    n = taille de l
+    si n est impair alors retourner l[n divisé entièrement par 2 plus 1]
+    retourner (l[n divisé entièrement par 2] plus l[n divisé entièrement par 2 plus 1]) divisé par 2
+fin
+
+# Écart-type (population)
+fonction ecart_type prend l liste de décimaux renvoie décimal
+    vérifier l n'est pas vide sinon "ecart_type : la liste est vide"
+    m = moyenne de l
+    s = 0.0
+    pour chaque x dans l
+        ajouter carré de (x moins m) à s
+    fin
+    retourner racine de (s divisé par taille de l)
+fin
+
+# Les n premiers éléments
+fonction debut_de_liste prend l liste de entiers, n entier renvoie liste de entiers
+    r = liste vide de entiers
+    pour i de 1 à plus petit entre n et taille de l
+        ajouter l[i] à r
+    fin
+    retourner r
+fin

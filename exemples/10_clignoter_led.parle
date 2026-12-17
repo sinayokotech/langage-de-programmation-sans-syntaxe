@@ -1,0 +1,8 @@
+# Le « hello world » de l'embarqué
+mettre la led en sortie
+répéter toujours
+    allumer la led
+    attendre 500 ms
+    éteindre la led
+    attendre 500 ms
+fin

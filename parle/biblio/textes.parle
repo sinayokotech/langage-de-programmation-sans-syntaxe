@@ -1,0 +1,75 @@
+# ============================================================
+#  Bibliothèque standard PARLE : textes
+#  utiliser "textes"
+# ============================================================
+
+fonction commence_par prend t texte, prefixe texte renvoie booléen
+    si taille de prefixe est supérieur à taille de t alors retourner faux
+    si prefixe est vide alors retourner vrai
+    retourner morceau de t de 1 à taille de prefixe est égal à prefixe
+fin
+
+fonction finit_par prend t texte, suffixe texte renvoie booléen
+    n = taille de t
+    k = taille de suffixe
+    si k est supérieur à n alors retourner faux
+    si suffixe est vide alors retourner vrai
+    retourner morceau de t de (n moins k plus 1) à n est égal à suffixe
+fin
+
+fonction inverser_texte prend t texte renvoie texte
+    r = ""
+    pour chaque c dans t
+        r = c plus r
+    fin
+    retourner r
+fin
+
+# Nombre d'apparitions (sans chevauchement) de motif dans t
+fonction compter_dans prend t texte, motif texte renvoie entier
+    vérifier motif n'est pas égal à "" sinon "compter_dans : le motif est vide"
+    retourner taille de découper t par motif moins 1
+fin
+
+fonction repeter_texte prend t texte, fois_ entier renvoie texte
+    vérifier fois_ est supérieur ou égal à 0 sinon "repeter_texte : nombre négatif"
+    r = ""
+    répéter fois_ fois
+        r = r plus t
+    fin
+    retourner r
+fin
+
+# Vrai si le texte représente un entier ("42", "-7")
+fonction est_un_entier prend t texte renvoie booléen
+    essai = nettoyer de t
+    si essai est vide alors retourner faux
+    pour i de 1 à taille de essai
+        c = caractère i de essai
+        si (c est égal à "-" ou c est égal à "+") et i est égal à 1 et taille de essai est supérieur à 1 alors continuer
+        si non (c est supérieur ou égal à "0" et c est inférieur ou égal à "9") alors retourner faux
+    fin
+    retourner vrai
+fin
+
+# Complète à gauche : completer_gauche("7", 3, "0") = "007"
+fonction completer_gauche prend t texte, longueur entier, remplissage texte renvoie texte
+    vérifier taille de remplissage est égal à 1 sinon "completer_gauche : le remplissage doit faire 1 caractère"
+    r = t
+    tant que taille de r est inférieur à longueur
+        r = remplissage plus r
+    fin
+    retourner r
+fin
+
+# Première lettre en majuscule
+fonction capitaliser prend t texte renvoie texte
+    si t est vide alors retourner t
+    si taille de t est égal à 1 alors retourner majuscules de t
+    retourner majuscules de caractère 1 de t plus morceau de t de 2 à taille de t
+fin
+
+fonction est_palindrome prend t texte renvoie booléen
+    propre = minuscules de remplacer " " par "" dans t
+    retourner propre est égal à inverser_texte(propre)
+fin

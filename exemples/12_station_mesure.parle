@@ -1,0 +1,30 @@
+# Station de mesure : capteur sur A0, bouton sur 2, ventilateur sur 5, buzzer sur 8
+port série à 115200 bauds
+constante SEUIL = 600
+broche 5 en sortie
+broche 2 en entrée avec pullup
+mettre la led en sortie
+
+mesures = liste vide de entiers
+appuis = 0
+
+quand broche 2 passe à bas
+    augmenter appuis
+fin
+
+toutes les 1 seconde
+    v = lire broche A0
+    ajouter v à mesures
+    si taille de mesures est supérieur à 10 alors retirer élément 1 de mesures
+    écrire : mesure {v} | moyenne {arrondi de moyenne de mesures} | appuis {appuis}
+    si v est supérieur à SEUIL alors
+        allumer broche 5
+        jouer note 880 sur broche 8 pendant 100 ms
+    sinon
+        éteindre broche 5
+    fin
+fin
+
+toutes les 250 ms
+    basculer la led
+fin

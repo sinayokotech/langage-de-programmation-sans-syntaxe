@@ -1,0 +1,10 @@
+calculer : factorielle de 10
+calculer : racine de 2
+calculer : 2 puissance 32
+
+prix = 19.99
+quantité = 3
+total = prix fois quantité
+écrire : Total : {total} euros
+écrire : Arrondi : {arrondi de total} euros
+écrire : TVA (20 %) : {total fois 0.2}

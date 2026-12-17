@@ -1,0 +1,9 @@
+phrase = "un langage simple pour un monde simple"
+compte est un dictionnaire de textes vers entiers
+pour chaque m dans découper phrase par " "
+    ajouter 1 à compte[m]
+fin
+pour chaque m dans compte
+    si compte[m] est supérieur à 1 alors écrire : « {m} » apparaît {compte[m]} fois
+fin
+écrire majuscules de phrase

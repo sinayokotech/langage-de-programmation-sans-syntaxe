@@ -1,0 +1,28 @@
+température = 52
+
+si température est supérieur à 50 alors
+    écrire : Alerte surchauffe : {température} °C
+sinon si température est inférieur à 0 alors
+    écrire : Risque de gel
+sinon
+    écrire : Température normale
+fin
+
+pour i de 1 à 15
+    si i est un multiple de 15 alors écrire : FizzBuzz
+    sinon si i est un multiple de 3 alors écrire : Fizz
+    sinon si i est un multiple de 5 alors écrire : Buzz
+    sinon écrire i
+fin
+
+n = 27
+étapes = 0
+tant que n est différent de 1
+    si n est pair alors
+        n = n divisé entièrement par 2
+    sinon
+        n = 3 fois n plus 1
+    fin
+    augmenter étapes
+fin
+écrire : Suite de Syracuse de 27 : {étapes} étapes

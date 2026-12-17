@@ -1,0 +1,5 @@
+# attendu : une condition doit être vraie ou fausse
+x = 5
+si x alors
+  écrire x
+fin

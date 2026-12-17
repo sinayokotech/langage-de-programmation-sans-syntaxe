@@ -1,0 +1,55 @@
+# Dictionnaires
+âges = dictionnaire de "Ada" vers 36, "Linus" vers 54
+âges["Grace"] = 85
+élément "Ada" de âges = 37
+écrire âges
+écrire : Linus a {âges["Linus"]} ans
+écrire taille de âges
+si âges contient "Grace" alors écrire : Grace est là
+retirer clé "Linus" de âges
+écrire clés de âges
+écrire valeurs de âges
+pour chaque nom dans âges
+    écrire : - {nom} : {âges[nom]}
+fin
+
+# compter les mots
+phrase = "le chat et le chien et le rat"
+compte est un dictionnaire de textes vers entiers
+pour chaque m dans découper phrase par " "
+    ajouter 1 à compte[m]
+fin
+écrire compte
+
+notes = dictionnaire vide de textes vers listes de entiers
+notes["maths"] = [12, 15]
+ajouter 18 à notes["maths"]
+écrire notes
+
+# Erreurs
+essayer
+    écrire : avant
+    x = "abc" en entier
+    écrire : jamais affiché
+sinon
+    écrire : Erreur rattrapée (ligne {ligne de erreur}) : {message d'erreur}
+fin
+
+fonction diviser_sur prend a_ entier, b_ entier renvoie décimal
+    si b_ est égal à 0 alors erreur "on ne divise pas par zéro, voyons"
+    retourner a_ divisé par b_
+fin
+
+pour chaque d dans [2, 0, 4]
+    essayer
+        écrire diviser_sur(8, d)
+    sinon
+        écrire : -> {message d'erreur}
+    fin
+fin
+essayer
+    écrire âges["Personne"]
+sinon
+    écrire message d'erreur
+fin
+écrire : fin

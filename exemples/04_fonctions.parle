@@ -1,0 +1,20 @@
+fonction est_premier prend n entier renvoie booléen
+    si n est inférieur à 2 alors retourner faux
+    pour d de 2 à n
+        si d fois d est supérieur à n alors sortir
+        si n est un multiple de d alors retourner faux
+    fin
+    retourner vrai
+fin
+
+fonction pgcd prend x entier, y entier renvoie entier
+    si y est égal à 0 alors retourner x
+    retourner pgcd(y, x modulo y)
+fin
+
+premiers = liste vide de entiers
+pour n de 1 à 50
+    si est_premier(n) alors ajouter n à premiers
+fin
+écrire : Nombres premiers jusqu'à 50 : {premiers}
+écrire : PGCD de 84 et 36 = {pgcd(84, 36)}

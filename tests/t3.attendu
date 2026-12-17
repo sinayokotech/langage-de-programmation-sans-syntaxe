@@ -1,0 +1,11 @@
+  [carte] broche 9 : mode OUTPUT
+  [carte] broche LED : mode OUTPUT
+  [carte] broche 2 : mode INPUT_PULLUP
+  [carte] broche A0 : mode INPUT
+  [carte] interruption sur broche 2 (FALLING) : jamais déclenchée en simulation PC
+  [carte] broche 9 : PWM 254
+  [carte] broche 8 : son 880 Hz pendant 100 ms
+  [carte] broche LED : ALLUMÉE (haut)
+  [carte] broche 9 : PWM 77
+  [carte] broche LED : éteinte (bas)
+  [carte] broche 9 : PWM 32

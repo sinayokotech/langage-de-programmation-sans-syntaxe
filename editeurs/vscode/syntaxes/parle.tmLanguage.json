@@ -1,0 +1,90 @@
+{
+  "scopeName": "source.parle",
+  "name": "PARLE",
+  "fileTypes": ["parle"],
+  "patterns": [
+    { "include": "#commentaire" },
+    { "include": "#ecrire_brut" },
+    { "include": "#texte" },
+    { "include": "#nombre" },
+    { "include": "#definition" },
+    { "include": "#controle" },
+    { "include": "#types" },
+    { "include": "#operateurs" },
+    { "include": "#materiel" },
+    { "include": "#actions" },
+    { "include": "#constantes" }
+  ],
+  "repository": {
+    "commentaire": {
+      "patterns": [
+        { "name": "comment.line.number-sign.parle", "match": "#.*$" },
+        { "name": "comment.line.double-slash.parle", "match": "//.*$" },
+        { "name": "comment.line.note.parle", "match": "(?i)^\\s*(note|remarque)\\s*:.*$" }
+      ]
+    },
+    "ecrire_brut": {
+      "begin": "(?i)\\b(écrire|ecrire|afficher|montrer|dire)\\s*(:)",
+      "beginCaptures": { "1": { "name": "support.function.parle" }, "2": { "name": "punctuation.separator.parle" } },
+      "end": "$",
+      "contentName": "string.unquoted.parle",
+      "patterns": [ { "include": "#interpolation" } ]
+    },
+    "texte": {
+      "name": "string.quoted.double.parle",
+      "begin": "[\"«]", "end": "[\"»]",
+      "patterns": [
+        { "name": "constant.character.escape.parle", "match": "\\\\." },
+        { "include": "#interpolation" }
+      ]
+    },
+    "interpolation": {
+      "name": "meta.interpolation.parle",
+      "begin": "\\{", "end": "\\}",
+      "beginCaptures": { "0": { "name": "punctuation.section.interpolation.parle" } },
+      "endCaptures": { "0": { "name": "punctuation.section.interpolation.parle" } },
+      "patterns": [ { "include": "#nombre" }, { "include": "#operateurs" }, { "include": "#texte" } ]
+    },
+    "nombre": {
+      "name": "constant.numeric.parle",
+      "match": "\\b(0[xX][0-9a-fA-F_]+|0[bB][01_]+|\\d[\\d_]*(\\.\\d+)?)\\b"
+    },
+    "definition": {
+      "patterns": [
+        { "match": "(?i)^\\s*(fonction|méthode|methode)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)",
+          "captures": { "1": { "name": "storage.type.function.parle" }, "2": { "name": "entity.name.function.parle" } } },
+        { "match": "(?i)^\\s*(type|structure|classe)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)",
+          "captures": { "1": { "name": "storage.type.class.parle" }, "2": { "name": "entity.name.type.parle" } } },
+        { "match": "(?i)^\\s*(constante)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)",
+          "captures": { "1": { "name": "storage.modifier.parle" }, "2": { "name": "variable.other.constant.parle" } } },
+        { "name": "keyword.other.parle", "match": "(?i)\\b(prend|renvoie|retourne|donne|utiliser|inclure|importer|bibliothèque|bibliotheque|module|code)\\b" }
+      ]
+    },
+    "controle": {
+      "name": "keyword.control.parle",
+      "match": "(?i)\\b(si|sinon|alors|fin|tant que|pour chaque|pour|de|à|dans|répéter|repeter|fois|toujours|sortir|continuer|retourner|renvoyer|essayer|erreur|vérifier|verifier|arrêter|arreter|quand|toutes les|pas de|faire|appeler)\\b"
+    },
+    "types": {
+      "name": "storage.type.parle",
+      "match": "(?i)\\b(entiers?|décimal|decimal|décimaux|decimaux|textes?|booléens?|booleens?|listes?|dictionnaires?|vers|nouveau|nouvelle|vide)\\b"
+    },
+    "operateurs": {
+      "patterns": [
+        { "name": "keyword.operator.word.parle", "match": "(?i)\\b(plus|moins|fois|divisé|divise|entièrement|entierement|par|modulo|puissance|et|ou|non|est|n'est|pas|égal|egal|différent|different|supérieur|superieur|inférieur|inferieur|grand|petit|que|entre|pair|impair|multiple|divisible|contient|vaut|devient|valant|en)\\b" },
+        { "name": "keyword.operator.parle", "match": "==|!=|<=|>=|[-+*/%^=<>]" }
+      ]
+    },
+    "materiel": {
+      "name": "support.function.hardware.parle",
+      "match": "(?i)\\b(broche|pin|led|sortie|entrée|entree|pullup|allumer|éteindre|eteindre|basculer|lire|attendre|ms|millisecondes?|secondes?|minutes?|microsecondes?|jouer|note|son|passe|change|port série|bauds)\\b"
+    },
+    "actions": {
+      "name": "support.function.parle",
+      "match": "(?i)\\b(écrire|ecrire|afficher|calculer|demander|mettre|ajouter|retirer|insérer|inserer|vider|trier|inverser|augmenter|diminuer|multiplier|diviser|racine|carré|carre|cube|valeur absolue|arrondi|partie entière|factorielle|sinus|cosinus|tangente|logarithme|exponentielle|taille|somme|moyenne|minimum|maximum|majuscules|minuscules|élément|element|caractère|caractere|morceau|position|découper|decouper|joindre|remplacer|clés|cles|valeurs|hasard|fichier|temps écoulé|message d'erreur)\\b"
+    },
+    "constantes": {
+      "name": "constant.language.parle",
+      "match": "(?i)\\b(vrai|faux|haut|bas|pi)\\b"
+    }
+  }
+}

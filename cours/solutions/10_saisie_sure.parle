@@ -1,0 +1,12 @@
+fonction racine_sure prend x décimal renvoie décimal
+    vérifier x est supérieur ou égal à 0 sinon "racine_sure : nombre négatif"
+    retourner racine de x
+fin
+
+pour chaque v dans [16, -4, 2]
+    essayer
+        écrire racine_sure(v)
+    sinon
+        écrire : impossible : {message d'erreur}
+    fin
+fin

@@ -1,0 +1,15 @@
+# Feu piéton : appui sur le bouton (broche 2) -> le feu passe au vert 5 s
+broche 2 en entrée avec pullup
+broche 3 en sortie
+broche 4 en sortie
+allumer broche 3
+répéter toujours
+    si lire broche 2 est égal à bas alors
+        éteindre broche 3
+        allumer broche 4
+        attendre 5 secondes
+        éteindre broche 4
+        allumer broche 3
+    fin
+    attendre 20 ms
+fin

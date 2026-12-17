@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parle-langage"
+version = "1.0.0"
+description = "PARLE : un langage de programmation compilé, en français, pour PC et microcontrôleurs (Arduino, ESP32, STM32)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+keywords = ["langage", "français", "compilateur", "arduino", "stm32", "esp32", "enseignement"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Natural Language :: French",
+  "Topic :: Software Development :: Compilers",
+  "Topic :: Education",
+  "License :: OSI Approved :: MIT License",
+]
+
+[project.scripts]
+parle = "parle.compilateur:main"
+
+[tool.setuptools]
+packages = ["parle"]
+
+[tool.setuptools.package-data]
+parle = ["runtime.hpp", "biblio/*.parle"]

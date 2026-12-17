@@ -1,0 +1,12 @@
+note = 14.5
+si note est supérieur ou égal à 16 alors
+    écrire : Très bien
+sinon si note est supérieur ou égal à 14 alors
+    écrire : Bien
+sinon si note est supérieur ou égal à 12 alors
+    écrire : Assez bien
+sinon si note est supérieur ou égal à 10 alors
+    écrire : Passable
+sinon
+    écrire : Ajourné
+fin

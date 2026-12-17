@@ -1,0 +1,49 @@
+# ============================================================
+#  Bibliothèque standard PARLE : temps
+#  utiliser "temps"
+# ============================================================
+
+# Chronomètre :   c est un Chronometre / c.demarrer() / écrire c.ecoule_ms()
+type Chronometre
+    depart est un entier
+    fonction demarrer
+        depart = temps écoulé
+    fin
+    fonction ecoule_ms renvoie entier
+        retourner temps écoulé moins depart
+    fin
+    fonction ecoule_secondes renvoie décimal
+        retourner (temps écoulé moins depart) divisé par 1000
+    fin
+fin
+
+# Minuteur non bloquant (pour faire plusieurs choses en même temps sur une carte)
+#   m = nouveau Minuteur avec periode_ms = 500
+#   si m.est_ecoule() alors ...
+type Minuteur
+    periode_ms est un entier valant 1000
+    dernier est un entier
+    fonction est_ecoule renvoie booléen
+        maintenant = temps écoulé
+        si maintenant moins dernier est supérieur ou égal à periode_ms alors
+            dernier = maintenant
+            retourner vrai
+        fin
+        retourner faux
+    fin
+    fonction relancer
+        dernier = temps écoulé
+    fin
+fin
+
+# formater_duree(75500) = "1 min 15 s"
+fonction formater_duree prend ms entier renvoie texte
+    vérifier ms est supérieur ou égal à 0 sinon "formater_duree : durée négative"
+    s = ms divisé entièrement par 1000
+    h = s divisé entièrement par 3600
+    mn = (s modulo 3600) divisé entièrement par 60
+    sec = s modulo 60
+    si h est supérieur à 0 alors retourner "{h} h {mn} min {sec} s"
+    si mn est supérieur à 0 alors retourner "{mn} min {sec} s"
+    retourner "{sec} s"
+fin

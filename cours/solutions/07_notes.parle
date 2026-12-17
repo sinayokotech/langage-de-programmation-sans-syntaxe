@@ -1,0 +1,8 @@
+notes = dictionnaire de "Ada" vers 17, "Linus" vers 9, "Grace" vers 14
+reçus = liste vide de textes
+pour chaque nom dans notes
+    si notes[nom] est supérieur ou égal à 10 alors ajouter nom à reçus
+fin
+trier reçus
+écrire : Reçus : {joindre reçus avec ", "}
+écrire : Moyenne : {moyenne de valeurs de notes}

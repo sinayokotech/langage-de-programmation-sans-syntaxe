@@ -1,0 +1,104 @@
+fonction fibo prend n entier renvoie entier
+    si n < 2 alors retourner n
+    retourner fibo de (n moins 1) plus fibo de (n moins 2)
+fin
+
+fonction aire(largeur décimal, hauteur décimal) renvoie décimal
+    retourner largeur fois hauteur
+fin
+
+fonction saluer prend nom texte
+    écrire : Bonjour {nom} !
+fin
+
+écrire fibo(20)
+écrire aire(2, 3.5)
+saluer("Grace")
+appeler saluer avec "Linus"
+
+type Point
+    x est un décimal
+    y est un décimal
+fin
+
+type Robot
+    nom est un texte
+    position est un Point
+    vitesse est un entier valant 10
+    fonction avancer prend d décimal
+        x de position augmente de d
+        ajouter 1 à vitesse
+    fin
+    fonction decrire renvoie texte
+        retourner nom plus " en " plus (position en texte)
+    fin
+fin
+
+p = Point(1, 2)
+écrire p
+r est un Robot
+nom de r = "R2"
+r.avancer(5)
+avancer de r avec 2.5
+écrire r.decrire()
+écrire : vitesse = {vitesse de r}
+q = nouveau Point avec y = 9
+écrire q
+
+notes = [12, 15, 9]
+ajouter 18 à notes
+écrire notes
+écrire : taille {taille de notes}, somme {somme de notes}, moyenne {moyenne de notes}
+écrire : max {maximum de notes}, min {minimum de notes}
+trier notes
+écrire notes
+trier notes dans l'ordre décroissant
+écrire notes
+écrire élément 2 de notes
+élément 2 de notes = 100
+écrire notes[2]
+retirer élément 1 de notes
+insérer 7 à la position 1 dans notes
+écrire notes
+si notes contient 100 alors écrire : contient 100
+écrire position de 9 dans notes
+pour chaque n dans notes
+    écrire sans retour n
+    écrire sans retour " "
+fin
+écrire ""
+
+robots = liste vide de Robots
+pour i de 1 à 3
+    nr est un Robot
+    nom de nr = "robot" plus i
+    vitesse de nr = 10 moins i
+    ajouter nr à robots
+fin
+trier robots par vitesse
+pour chaque b dans robots
+    écrire : {nom de b} -> {vitesse de b}
+fin
+
+phrase = "Le chat, le chien, la souris"
+mots = découper phrase par ", "
+écrire mots
+écrire taille de mots
+écrire majuscules de "élève"
+écrire joindre mots avec " / "
+écrire remplacer "chat" par "tigre" dans phrase
+écrire caractère 1 de "été"
+écrire taille de "été"
+écrire morceau de phrase de 4 à 7
+écrire "42" en entier plus 1
+écrire 3 en texte plus "3"
+
+enregistrer = "ligne 1\n"
+écrire enregistrer dans le fichier "essai.txt"
+ajouter "ligne 2\n" au fichier "essai.txt"
+contenu = lire fichier "essai.txt"
+écrire lignes de contenu
+si fichier "essai.txt" existe alors écrire : existe
+constante MAX = 3
+vérifier MAX est égal à 3 sinon "MAX faux"
+écrire : fin des tests

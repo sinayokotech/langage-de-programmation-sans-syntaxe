@@ -1,0 +1,5 @@
+prénom = "Ada"
+âge = 36
+taille = 1.68
+étudiante = faux
+écrire : {prénom}, {âge} ans, {taille} m, étudiante : {étudiante}

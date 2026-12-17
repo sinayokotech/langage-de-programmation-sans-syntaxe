@@ -1,0 +1,3 @@
+# attendu : n'a pas de « fin »
+si 3 > 2 alors
+  écrire 1

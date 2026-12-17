@@ -1,0 +1,3 @@
+# attendu : l'élément 5 n'existe pas
+l = [1, 2]
+écrire l[5]

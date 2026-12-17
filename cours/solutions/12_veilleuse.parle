@@ -1,0 +1,20 @@
+# Veilleuse : la LED s'allume quand il fait sombre (photorésistance sur A0)
+utiliser "electronique"
+lampe = nouveau Led avec numero = 9
+lampe.preparer()
+filtre = nouveau FiltreMoyenne avec taille_max = 8
+constante SEUIL_SOMBRE = 300
+
+toutes les 100 ms
+    filtre.ajouter_mesure(lire broche A0)
+fin
+
+toutes les 1 seconde
+    lumiere = filtre.moyenne_filtree()
+    écrire : lumière moyenne : {arrondi de lumiere}
+    si lumiere est inférieur à SEUIL_SOMBRE alors
+        lampe.allumer_led()
+    sinon
+        lampe.eteindre_led()
+    fin
+fin

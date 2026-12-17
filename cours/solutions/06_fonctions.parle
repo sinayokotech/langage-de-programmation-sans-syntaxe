@@ -1,0 +1,13 @@
+fonction maximum3 prend x entier, y entier, z entier renvoie entier
+    m = x
+    si y est supérieur à m alors m = y
+    si z est supérieur à m alors m = z
+    retourner m
+fin
+
+fonction est_bissextile prend annee entier renvoie booléen
+    retourner (annee est un multiple de 4 et non (annee est un multiple de 100)) ou annee est un multiple de 400
+fin
+
+écrire maximum3(4, 9, 2)
+écrire est_bissextile(2024), est_bissextile(1900), est_bissextile(2000)

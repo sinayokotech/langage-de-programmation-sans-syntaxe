@@ -1,0 +1,17 @@
+type Rectangle
+    largeur est un décimal
+    hauteur est un décimal
+    fonction aire renvoie décimal
+        retourner largeur fois hauteur
+    fin
+    fonction perimetre renvoie décimal
+        retourner 2 fois (largeur plus hauteur)
+    fin
+    fonction est_carre renvoie booléen
+        retourner largeur est égal à hauteur
+    fin
+fin
+
+r = Rectangle(3, 4.5)
+écrire : aire {r.aire()}, périmètre {r.perimetre()}, carré : {r.est_carre()}
+écrire r

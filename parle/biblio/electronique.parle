@@ -1,0 +1,98 @@
+# ============================================================
+#  Bibliothèque standard PARLE : électronique
+#  utiliser "electronique"
+#  Fonctionne sur carte (Arduino / ESP32 / STM32) et en simulation sur PC.
+# ============================================================
+
+# LED sur une broche
+#   rouge = nouveau Led avec numero = 9
+#   rouge.preparer() / rouge.allumer_led() / rouge.clignoter(3, 200)
+type Led
+    numero est un entier valant 13
+    fonction preparer
+        broche numero en sortie
+    fin
+    fonction allumer_led
+        allumer broche numero
+    fin
+    fonction eteindre_led
+        éteindre broche numero
+    fin
+    fonction basculer_led
+        basculer broche numero
+    fin
+    fonction regler_luminosite prend niveau entier
+        vérifier niveau est entre 0 et 255 sinon "luminosité entre 0 et 255"
+        écrire niveau sur broche numero
+    fin
+    fonction clignoter prend fois_ entier, duree_ms entier
+        répéter fois_ fois
+            allumer broche numero
+            attendre duree_ms ms
+            éteindre broche numero
+            attendre duree_ms ms
+        fin
+    fin
+fin
+
+# Bouton poussoir câblé entre la broche et la masse (pullup interne), avec anti-rebond
+#   b = nouveau Bouton avec numero = 2
+#   b.preparer()
+#   si b.vient_d_etre_appuye() alors ...
+type Bouton
+    numero est un entier valant 2
+    anti_rebond_ms est un entier valant 30
+    etat_stable est un entier valant 1
+    dernier_brut est un entier valant 1
+    dernier_changement est un entier
+    fonction preparer
+        broche numero en entrée avec pullup
+    fin
+    fonction est_appuye renvoie booléen
+        retourner lire broche numero est égal à bas
+    fin
+    fonction vient_d_etre_appuye renvoie booléen
+        brut = lire broche numero
+        maintenant = temps écoulé
+        si brut est différent de dernier_brut alors
+            dernier_brut = brut
+            dernier_changement = maintenant
+        fin
+        si maintenant moins dernier_changement est supérieur ou égal à anti_rebond_ms et brut est différent de etat_stable alors
+            etat_stable = brut
+            retourner etat_stable est égal à bas
+        fin
+        retourner faux
+    fin
+fin
+
+# Moyenne glissante pour lisser un capteur
+#   f = nouveau FiltreMoyenne avec taille_max = 10
+#   f.ajouter_mesure(lire broche A0) / écrire f.moyenne_filtree()
+type FiltreMoyenne
+    taille_max est un entier valant 10
+    valeurs est une liste de entiers
+    fonction ajouter_mesure prend v entier
+        ajouter v à valeurs
+        si taille de valeurs est supérieur à taille_max alors retirer élément 1 de valeurs
+    fin
+    fonction moyenne_filtree renvoie décimal
+        si valeurs est vide alors retourner 0.0
+        retourner moyenne de valeurs
+    fin
+fin
+
+# Lecture analogique (0..1023) -> tension en volts
+fonction en_volts prend lecture entier, tension_ref décimal renvoie décimal
+    retourner lecture fois tension_ref divisé par 1023
+fin
+
+# Capteur de température LM35 (10 mV/°C) alimenté en 5 V
+fonction lm35_en_celsius prend lecture entier renvoie décimal
+    retourner lecture fois 500.0 divisé par 1023
+fin
+
+# Lecture analogique (0..1023) -> pourcentage (0..100)
+fonction en_pourcentage prend lecture entier renvoie entier
+    retourner lecture fois 100 divisé entièrement par 1023
+fin
