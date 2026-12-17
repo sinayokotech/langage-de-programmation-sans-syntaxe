@@ -1,7 +1,49 @@
-# PARLE — programmer en français
+<p align="center">
+  <img src="https://raw.githubusercontent.com/sinayokotech/parle/main/docs/images/logo.svg" alt="Logo PARLE" width="260">
+</p>
 
-**PARLE est un langage de programmation compilé, rigoureux, qui s'écrit en phrases françaises.**
-Il produit de vrais programmes natifs pour PC et pour microcontrôleurs : Arduino, ESP32, STM32, Raspberry Pi Pico.
+<h1 align="center">💬 PARLE</h1>
+
+<p align="center"><em><strong>Écris ton programme en français. Il compile pour ton PC, ton Arduino, ton ESP32 et ton STM32.</strong></em></p>
+
+<p align="center">
+  <a href="https://pypi.org/project/parle-langage/"><img src="https://img.shields.io/pypi/v/parle-langage?label=version&color=1e5bff" alt="version"></a>
+  <a href="https://pypi.org/project/parle-langage/"><img src="https://img.shields.io/pypi/pyversions/parle-langage" alt="Python"></a>
+  <a href="https://github.com/sinayokotech/parle/actions/workflows/tests.yml"><img src="https://github.com/sinayokotech/parle/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-green" alt="licence MIT"></a>
+  <a href="cours/README.md"><img src="https://img.shields.io/badge/cours-12%20leçons-7b2ff7" alt="cours"></a>
+</p>
+
+<p align="center">
+  <a href="cours/README.md"><strong>Cours</strong></a> ·
+  <a href="docs/reference.md">Référence</a> ·
+  <a href="docs/bibliotheque.md">Bibliothèque</a> ·
+  <a href="exemples/">Exemples</a> ·
+  <a href="docs/installation.md">Installation</a>
+</p>
+
+PARLE est un **langage de programmation compilé, rigoureux, qui s'écrit en phrases françaises**. Pas d'accolades, pas de points-virgules, pas de `printf`. Tu écris ce que tu veux faire, PARLE vérifie que c'est précis, puis le compile en vrai programme natif pour PC ou microcontrôleur.
+
+**51 tests automatiques** · **5 bibliothèques écrites en PARLE** · **12 leçons avec corrigés** · une LED qui clignote tient en **3,2 Ko** sur un Arduino Uno
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/sinayokotech/parle/main/docs/images/accroche.svg" alt="Tu écris une phrase. Le compilateur fait le reste." width="100%">
+</p>
+
+## Installation en 2 commandes
+
+```bash
+pip install parle-langage
+parle lancer bonjour.parle
+```
+
+Il faut aussi un compilateur C++ (g++ ou clang++) : voir [installation](docs/installation.md).
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/sinayokotech/parle/main/docs/images/demo.svg" alt="Démo dans le terminal" width="100%">
+</p>
+
+## À quoi ça ressemble
 
 ```
 fonction est_premier prend n entier renvoie booléen
@@ -47,7 +89,7 @@ fin
 - **Du PC à l'embarqué** : le même langage pour un script, un jeu, un traitement de fichiers ou un microcontrôleur, avec la simulation des broches sur PC.
 - **Ouvert** : un bloc `code C++` donne accès à toutes les bibliothèques Arduino et au matériel.
 
-## Installer
+## Installer (détails)
 ```bash
 pip install parle-langage        # ou, depuis ce dossier : pip install .
 ```

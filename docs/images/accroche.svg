@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+  <defs>
+    <pattern id="p" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#e3e6ea"/></pattern>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <rect width="1200" height="560" fill="url(#p)"/>
+  <g font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="70" y="92" font-size="40" font-weight="700" fill="#111">PARLE</text>
+    <rect x="203" y="62" width="9" height="36" fill="#111"/>
+    <text x="1130" y="88" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="17" fill="#6e7781">pip install parle-langage</text>
+    <text x="68" y="215" font-size="74" font-weight="800" fill="#111" letter-spacing="-2">Tu écris une phrase.</text>
+    <text x="68" y="300" font-size="74" font-weight="800" fill="#8c959f" letter-spacing="-2">Le compilateur fait le reste.</text>
+    <text x="70" y="350" font-size="22" fill="#57606a">Compilé en C++ natif. Typé. Déterministe. Du PC jusqu'à l'Arduino, l'ESP32 et le STM32.</text>
+  </g>
+  <g transform="translate(70,392)" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="19">
+    <rect width="500" height="128" rx="10" fill="#0d1117"/>
+    <text x="22" y="38"><tspan fill="#ff7b72">écrire</tspan><tspan fill="#e6edf3"> : Bonjour le monde !</tspan></text>
+    <text x="22" y="72"><tspan fill="#e6edf3">f = </tspan><tspan fill="#ff7b72">factorielle de</tspan><tspan fill="#e6edf3"> </tspan><tspan fill="#79c0ff">10</tspan></text>
+    <text x="22" y="106"><tspan fill="#ff7b72">écrire</tspan><tspan fill="#e6edf3"> : 10! = {f}</tspan></text>
+  </g>
+  <g transform="translate(630,392)" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="19">
+    <rect width="500" height="128" rx="10" fill="#0d1117"/>
+    <text x="22" y="38"><tspan fill="#ff7b72">mettre</tspan><tspan fill="#e6edf3"> la broche </tspan><tspan fill="#79c0ff">13</tspan><tspan fill="#e6edf3"> en sortie</tspan></text>
+    <text x="22" y="72"><tspan fill="#ff7b72">répéter toujours</tspan><tspan fill="#e6edf3"> ...</tspan></text>
+    <text x="22" y="106"><tspan fill="#8b949e">→ parle carte led.parle --carte uno</tspan></text>
+  </g>
+</svg>

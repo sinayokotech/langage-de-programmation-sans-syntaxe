@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="406" viewBox="0 0 860 406">
+<style>.l{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace;font-size:15px;white-space:pre;animation:a .35s ease both}@keyframes a{from{opacity:0}to{opacity:1}}</style>
+<rect width="860" height="406" rx="12" fill="#0d1117"/>
+<rect width="860" height="36" rx="12" fill="#161b22"/><rect y="24" width="860" height="12" fill="#161b22"/>
+<circle cx="22" cy="18" r="6" fill="#ff5f57"/><circle cx="42" cy="18" r="6" fill="#febc2e"/><circle cx="62" cy="18" r="6" fill="#28c840"/>
+<text x="430" y="23" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#8b949e">terminal — parle</text>
+<text class="l" x="20" y="64" style="animation-delay:0.50s"><tspan fill="#3fb950">$ </tspan><tspan fill="#e6edf3">cat notes.parle</tspan></text>
+<text class="l" x="20" y="92" style="animation-delay:1.05s"><tspan fill="#a5d6ff">notes = [12, 15.5, 9, 18]</tspan></text>
+<text class="l" x="20" y="120" style="animation-delay:1.60s"><tspan fill="#a5d6ff">écrire : Moyenne : {moyenne de notes}</tspan></text>
+<text class="l" x="20" y="148" style="animation-delay:2.15s"><tspan fill="#a5d6ff">si maximum de notes est supérieur à 16 alors écrire : Bravo !</tspan></text>
+<text class="l" x="20" y="176" style="animation-delay:2.70s"><tspan fill="#3fb950">$ </tspan><tspan fill="#e6edf3">parle lancer notes.parle</tspan></text>
+<text class="l" x="20" y="204" style="animation-delay:3.25s"><tspan fill="#e6edf3">Moyenne : 13.625</tspan></text>
+<text class="l" x="20" y="232" style="animation-delay:3.80s"><tspan fill="#e6edf3">Bravo !</tspan></text>
+<text class="l" x="20" y="260" style="animation-delay:4.35s"><tspan fill="#3fb950">$ </tspan><tspan fill="#e6edf3">parle lancer erreur.parle</tspan></text>
+<text class="l" x="20" y="288" style="animation-delay:4.90s"><tspan fill="#ff7b72">✘ erreur.parle:2: erreur : « totla » n&#x27;existe pas — tu voulais dire « total » ?</tspan></text>
+<text class="l" x="20" y="316" style="animation-delay:5.45s"><tspan fill="#8b949e">      2 | écrire totla</tspan></text>
+<text class="l" x="20" y="344" style="animation-delay:6.00s"><tspan fill="#3fb950">$ </tspan><tspan fill="#e6edf3">parle verifier clignoter.parle</tspan></text>
+<text class="l" x="20" y="372" style="animation-delay:6.55s"><tspan fill="#3fb950">✔ Programme correct (PC et carte).</tspan></text>
+</svg>
