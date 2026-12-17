@@ -2435,11 +2435,17 @@ def dossier_cache():
         return None
 
 
+def options_cxx():
+    """Sous Windows, l'exécutable est autonome (-static) : il ne dépend pas des DLL C++
+    trouvées dans le PATH (Git Bash en fournit d'autres versions, ce qui fait planter les erreurs)."""
+    return ["-std=c++17", "-O2", "-w"] + (["-static"] if os.name == "nt" else [])
+
+
 def compiler_natif(cpp, sortie):
     """Compile le C++ en exécutable. Un cache évite de recompiler un programme inchangé."""
     import hashlib
     cache = dossier_cache()
-    cle = hashlib.sha256(cpp.encode("utf-8")).hexdigest()[:24]
+    cle = hashlib.sha256((" ".join(options_cxx()) + "\n" + cpp).encode("utf-8")).hexdigest()[:24]
     exe_cache = os.path.join(cache, cle + (".exe" if os.name == "nt" else "")) if cache else None
     if exe_cache and os.path.exists(exe_cache):
         shutil.copy2(exe_cache, sortie)
@@ -2463,7 +2469,7 @@ def compiler_natif_sans_cache(cpp, sortie):
     src = sortie + ".cpp"
     with open(src, "w", encoding="utf-8") as f:
         f.write(cpp)
-    r = subprocess.run([cxx, "-std=c++17", "-O2", "-w", src, "-o", sortie], capture_output=True, text=True)
+    r = subprocess.run([cxx] + options_cxx() + [src, "-o", sortie], capture_output=True, text=True)
     if r.returncode != 0:
         print("✘ Le compilateur C++ a refusé le code généré (c'est un bug de PARLE ou du code C++ direct) :",
               file=sys.stderr)
