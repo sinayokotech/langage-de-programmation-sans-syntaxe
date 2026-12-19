@@ -17,10 +17,13 @@
   <a href="cours/README.md">Cours</a> ·
   <a href="docs/reference.md">Référence</a> ·
   <a href="docs/bibliotheque.md">Bibliothèque</a> ·
-  <a href="exemples/">Exemples</a>
+  <a href="exemples/">Exemples</a> ·
+  <a href="docs/english.md">English</a>
 </p>
 
-PARLE est un langage compilé, typé et déterministe. Les programmes s'écrivent en phrases françaises, sans accolades ni points-virgules. Le compilateur les traduit en C++ puis en programme natif, pour PC ou pour cartes Arduino, ESP32, STM32 et Raspberry Pi Pico. Une phrase imprécise ne compile pas : le compilateur indique la ligne et propose une correction.
+PARLE est un langage compilé, typé et déterministe. Les programmes s'écrivent en phrases françaises **ou anglaises**, sans accolades ni points-virgules. Le compilateur les traduit en C++ puis en programme natif, pour PC ou pour cartes Arduino, ESP32, STM32 et Raspberry Pi Pico. Une phrase imprécise ne compile pas : le compilateur indique la ligne et propose une correction.
+
+> **In English:** PARLE also reads English. Put `language english` on the first line and write `print`, `if … then … end`, `for i from 1 to 10`, `turn on the led`… The compiler produces exactly the same code as for French. See [docs/english.md](docs/english.md).
 
 ## Installation
 
@@ -67,6 +70,22 @@ toutes les 1 seconde
     sinon éteindre broche 5
 fin
 ```
+
+## En anglais aussi
+
+Le même langage s'écrit en anglais : il suffit de mettre `language english` sur la 1re ligne.
+
+```
+language english
+for i from 1 to 15
+    if i is a multiple of 15 then print: FizzBuzz
+    else if i is a multiple of 3 then print: Fizz
+    else if i is a multiple of 5 then print: Buzz
+    else print i
+end
+```
+
+Les deux langues donnent **exactement le même programme** : la suite de tests compile des versions française et anglaise des mêmes exemples et vérifie que le code produit est identique. Le vocabulaire complet est dans [docs/english.md](docs/english.md).
 
 ## Pourquoi PARLE ?
 - **Pas de syntaxe cryptique** : pas d'accolades, de points-virgules ni de `printf`. On écrit ce qu'on veut faire.
@@ -128,7 +147,7 @@ Coloration syntaxique pour VS Code : voir [editeurs/vscode](editeurs/vscode/).
 ```bash
 python3 tests/lancer_tests.py
 ```
-La suite vérifie les résultats de programmes, les messages d'erreur, ainsi que la compilation de tous les exemples et corrigés.
+La suite vérifie les résultats de programmes, les messages d'erreur, la compilation de tous les exemples et corrigés, et que chaque programme anglais donne le même code que sa version française.
 
 ## Contribuer
 Voir [CONTRIBUER.md](CONTRIBUER.md). Licence [MIT](LICENSE).

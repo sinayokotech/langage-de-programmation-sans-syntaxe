@@ -12,3 +12,6 @@
 - Cours en 12 leçons avec corrigés testés, référence du langage, grammaire formelle.
 - Extension VS Code (coloration syntaxique).
 - Cache de compilation : un programme inchangé démarre instantanément.
+- Programmes en anglais : `language english` en 1re ligne. Même analyse, même code produit
+  (vérifié par la suite de tests). Vocabulaire généré automatiquement dans `docs/english.md`.
+- Windows : exécutables autonomes (`-static`), indépendants des DLL C++ présentes dans le PATH.

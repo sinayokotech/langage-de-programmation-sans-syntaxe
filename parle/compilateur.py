@@ -19,6 +19,11 @@ import subprocess
 import sys
 import tempfile
 
+try:
+    from . import anglais
+except ImportError:          # lancé comme simple script
+    import anglais
+
 VERSION = "1.0.0"
 ICI = os.path.dirname(os.path.abspath(__file__))
 
@@ -47,8 +52,9 @@ class ErreurParle(Exception):
 
 
 class Ligne:
-    def __init__(self, num, texte, toks, fichier, cpp=None):
+    def __init__(self, num, texte, toks, fichier, cpp=None, langue="fr"):
         self.num, self.texte, self.toks, self.fichier, self.cpp = num, texte, toks, fichier, cpp
+        self.langue = langue
 
     def err(self, msg):
         raise ErreurParle(self.num, msg, self.texte, self.fichier)
@@ -76,7 +82,9 @@ TOK_RE = re.compile(r"""
 """, re.X)
 
 
-def tokeniser(texte, num, fichier):
+def tokeniser(texte, num, fichier, langue="fr"):
+    if langue == "en":
+        return tokeniser_anglais(texte, num, fichier)
     toks, i = [], 0
     while i < len(texte):
         m = TOK_RE.match(texte, i)
@@ -102,6 +110,39 @@ def tokeniser(texte, num, fichier):
     while toks and toks[-1].k == "sym" and toks[-1].v == ".":
         toks.pop()
     return toks
+
+
+def tokeniser_anglais(texte, num, fichier):
+    toks, i = [], 0
+    while i < len(texte):
+        m = TOK_RE.match(texte, i)
+        if not m:
+            raise ErreurParle(num, f"caractère inattendu « {texte[i]} »", texte, fichier)
+        k, s = m.lastgroup, m.group()
+        if k == "mot":
+            v = sans_accents(s).lower()
+            if v not in anglais.ARTICLES:
+                toks.append(Tok("mot", v, i, s))
+        elif k == "nb":
+            toks.append(Tok("nb", s.replace("_", ""), i, s))
+        elif k == "txt":
+            toks.append(Tok("txt", s[1:-1], i, s))
+        elif k == "sym" and s not in (":", ";"):
+            toks.append(Tok("sym", s, i, s))
+        i = m.end()
+    while toks and toks[-1].k == "sym" and toks[-1].v == ".":
+        toks.pop()
+    return anglais.traduire(toks, Tok)
+
+
+def langue_du_fichier(brutes):
+    """« language english » sur la 1re instruction du fichier active l'anglais."""
+    for b in brutes:
+        s = couper_commentaire(b).strip()
+        if not s:
+            continue
+        return "en" if anglais.RE_LANGUE.match(s) else "fr"
+    return "fr"
 
 
 def couper_commentaire(ligne):
@@ -229,14 +270,21 @@ class Analyseur:
         self.deja.add(os.path.abspath(fichier))
         self.lignes = []
         brutes = source.splitlines()
+        self.langue = langue = langue_du_fichier(brutes)
+        en = langue == "en"
+        verbes = "ecrire|afficher|montrer|dire" + ("|" + "|".join(anglais.AFFICHER) if en else "")
+        apres = "alors|sinon" + ("|then|else|otherwise" if en else "")
         i = 0
         while i < len(brutes):
             num, s = i + 1, brutes[i].strip()
+            if anglais.RE_LANGUE.match(s) or anglais.RE_LANGUE_FR.match(s):
+                i += 1
+                continue
             m = re.match(r"(?i)^code\s+(?:c\+\+|cpp|c)\s*(global)?\s*:?\s*$", sans_accents(s))
             if m:
                 bloc = []
                 i += 1
-                while i < len(brutes) and not re.match(r"(?i)^fin(\s+(du\s+)?code)?\s*$", brutes[i].strip()):
+                while i < len(brutes) and not re.match(r"(?i)^(fin|end)(\s+(du\s+)?code)?\s*$", brutes[i].strip()):
                     bloc.append(brutes[i])
                     i += 1
                 if i >= len(brutes):
@@ -249,10 +297,14 @@ class Analyseur:
             i += 1
             if not s or re.match(r"(?i)^(note|remarque)\s*:", sans_accents(s)):
                 continue
-            m = re.match(r"(?i)^(ecrire|afficher|montrer|dire)\s*:", sans_accents(s)) or \
-                re.search(r"(?i)\b(?:alors|sinon)\s+(ecrire|afficher|montrer|dire)\s*:", sans_accents(s))
-            toks = tokeniser(s[:m.end(1)], num, fichier) if m else tokeniser(s, num, fichier)
-            self.lignes.append(Ligne(num, s, toks, fichier))
+            m = re.match(rf"(?i)^({verbes})\s*:", sans_accents(s)) or \
+                re.search(rf"(?i)\b(?:{apres})\s+({verbes})\s*:", sans_accents(s))
+            toks = tokeniser(s[:m.end(1)], num, fichier, langue) if m else tokeniser(s, num, fichier, langue)
+            if not en and toks and toks[0].k == "mot" and toks[0].v in anglais.MOTS_INDICES and \
+                    not (len(toks) > 1 and toks[1].k == "sym" and toks[1].v in ("=", "(", "[", ".")):
+                raise ErreurParle(num, f"« {toks[0].raw} » est un mot anglais : pour écrire ce fichier en anglais, "
+                                       "mets « language english » sur la 1re ligne", s, fichier)
+            self.lignes.append(Ligne(num, s, toks, fichier, langue=langue))
         self.i = 0
 
     # ---- blocs
@@ -287,9 +339,10 @@ class Analyseur:
 
     def sous_ligne(self, L, pos):
         texte = L.texte[pos:].strip()
-        m = re.match(r"(?i)^(ecrire|afficher|montrer|dire)\s*:", sans_accents(texte))
-        toks = tokeniser(m.group(1) if m else texte, L.num, L.fichier)
-        return Ligne(L.num, texte, toks, L.fichier)
+        verbes = "ecrire|afficher|montrer|dire" + ("|" + "|".join(anglais.AFFICHER) if L.langue == "en" else "")
+        m = re.match(rf"(?i)^({verbes})\s*:", sans_accents(texte))
+        toks = tokeniser(m.group(1) if m else texte, L.num, L.fichier, L.langue)
+        return Ligne(L.num, texte, toks, L.fichier, langue=L.langue)
 
     def broche(self, T, L):
         if T and mot(T, 0) in ("broche", "pin"):
@@ -582,7 +635,7 @@ class Analyseur:
         parts = []
         for i, morceau in enumerate(re.split(r"\{([^{}]*)\}", texte)):
             if i % 2:
-                toks = tokeniser(morceau, L.num, L.fichier)
+                toks = tokeniser(morceau, L.num, L.fichier, L.langue)
                 if not toks:
                     L.err("accolades vides { } : mets un nom de variable ou un calcul dedans")
                 parts.append(("expr", toks))
@@ -2296,6 +2349,8 @@ class Compilateur:
         o = []
         o.append(f"// Programme généré par PARLE {VERSION} depuis {os.path.basename(self.fichier)}")
         o.append(f"// Cible : {'carte (Arduino / ESP32 / STM32)' if self.cible == 'carte' else 'PC'}")
+        if getattr(self, "langue", "fr") == "en":
+            o.append("#define PA_ANGLAIS 1   // programme écrit en anglais : true / false")
         with open(os.path.join(ICI, "runtime.hpp"), encoding="utf-8") as f:
             o.append(f.read())
         for inc in self.includes:
@@ -2414,8 +2469,11 @@ CARTES = {
 
 
 def compiler_source(source, fichier, cible):
-    prog = Analyseur(source, fichier).programme()
-    return Compilateur(cible, fichier).compiler(prog)
+    analyseur = Analyseur(source, fichier)
+    prog = analyseur.programme()
+    comp = Compilateur(cible, fichier)
+    comp.langue = analyseur.langue        # langue du programme principal : affichage de vrai / true
+    return comp.compiler(prog)
 
 
 def trouver_cxx():

@@ -5,6 +5,7 @@
 - Les accents et les majuscules sont facultatifs : `écrire` = `ecrire` = `Écrire`.
 - Les articles sont ignorés : `le`, `la`, `les`, `l'`, `un`, `une`. On peut écrire naturellement : « ajouter la note à la liste ».
 - Commentaires : `# ...`, `// ...` ou une ligne `note : ...`.
+- Langue : français par défaut. Avec `language english` en 1re ligne, le fichier s'écrit en anglais (voir [english.md](english.md)).
 - Les symboles `+ - * / % = < > <= >= != ( ) [ ]` sont **acceptés en option** pour ceux qui préfèrent.
 
 ## 1. Types

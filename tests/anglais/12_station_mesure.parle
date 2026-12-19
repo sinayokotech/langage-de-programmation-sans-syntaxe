@@ -1,0 +1,31 @@
+language english
+# Measuring station: sensor on A0, button on 2, fan on 5, buzzer on 8
+serial port at 115200 baud
+constant SEUIL = 600
+pin 5 as output
+pin 2 as input with pullup
+set the led as output
+
+mesures = empty list of integers
+appuis = 0
+
+when pin 2 goes low
+    increase appuis
+end
+
+every 1 second
+    v = read pin A0
+    add v to mesures
+    if length of mesures is greater than 10 then remove element 1 from mesures
+    print: mesure {v} | moyenne {round of average of mesures} | appuis {appuis}
+    if v is greater than SEUIL then
+        turn on pin 5
+        play note 880 on pin 8 for 100 ms
+    else
+        turn off pin 5
+    end
+end
+
+every 250 ms
+    toggle the led
+end

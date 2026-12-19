@@ -7,3 +7,4 @@ dist/
 /exemples/*/
 .venv/
 *.vsix
+!/exemples/english/

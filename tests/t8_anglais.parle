@@ -1,0 +1,66 @@
+language english
+# Every construct, written in English
+ages = dictionary of "Ada" to 36, "Linus" to 54
+ages["Grace"] = 85
+print: Ada is {ages["Ada"]}, {length of ages} people
+if ages contains "Linus" then print: Linus found
+remove key "Linus" from ages
+if ages does not contain "Linus" then print: Linus removed
+for each name in ages
+    print: - {name}
+end
+counts = empty dictionary of texts to integers
+add 1 to counts["cat"]
+print counts
+
+x = 10
+increase x by 5
+decrease x
+multiply x by 2
+print: x = {x}
+if x is not equal to 3 then print: x is not 3
+if x is between 20 and 30 then print: between
+if x is at least 28 then print: at least 28
+if x is at most 28 then print: at most 28
+print: {x as text plus "!"}
+
+for i from 10 to 0 step -5
+    print i
+end
+n = 0
+while n is less than 3
+    n = n plus 1
+end
+print: n = {n}
+
+t = "hello world"
+print: {uppercase of t}
+t2 = replace "world" with "PARLE" in t
+print t2
+words = split t by " "
+print join words with "+"
+print: {substring of t from 1 to 5}
+if t is not empty and not (t contains "zzz") then print: ok
+
+values = [3, 1, 2]
+sort values
+print values
+print: sum {sum of values}, average {average of values}, last {last element of values}
+print: {square root of 16}, {absolute value of -3}, {factorial of 5}, {7 div 2}, {7 modulo 2}
+
+try
+    print values[10]
+catch
+    print: caught: {error message}
+end
+
+type Point
+    x is an integer
+    y is an integer
+    function norm2 returns integer
+        return x times x plus y times y
+    end
+end
+p = new Point with x = 3, y = 4
+print: norm2 = {p.norm2()}
+print p

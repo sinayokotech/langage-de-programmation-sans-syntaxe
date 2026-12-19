@@ -37,12 +37,32 @@ for f in sorted(glob.glob(os.path.join(ICI, "erreurs", "*.parle"))):
     else:
         ko += 1; print(f"  ÉCHEC erreurs/{os.path.basename(f)} : attendu « {attendu} »\n{r.stderr}")
 # tous les exemples et corrigés du cours doivent compiler
-for f in sorted(glob.glob(os.path.join(ICI, "..", "exemples", "*.parle")) + glob.glob(os.path.join(ICI, "..", "cours", "solutions", "*.parle"))):
+for f in sorted(glob.glob(os.path.join(ICI, "..", "exemples", "*.parle")) + glob.glob(os.path.join(ICI, "..", "exemples", "english", "*.parle")) + glob.glob(os.path.join(ICI, "..", "cours", "solutions", "*.parle"))):
     r = executer([sys.executable, "-m", "parle", "verifier", f])
     nom = os.path.relpath(f, os.path.join(ICI, ".."))
     if r.returncode == 0:
         ok += 1; print(f"  ok   {nom}")
     else:
         ko += 1; print(f"  ÉCHEC {nom}\n{r.stdout}{r.stderr}")
+# un programme écrit en anglais doit donner exactement le même C++ que sa version française
+def cpp(chemin, cible):
+    r = executer([sys.executable, "-m", "parle", "traduire", chemin, "--cible", cible])
+    lignes = (r.stdout + r.stderr).splitlines()[1:]                 # 1re ligne : nom du fichier
+    return [l for l in lignes if not l.lstrip()[:1].isdigit()       # sans la ligne source citée
+            and not l.startswith("#define PA_ANGLAIS")]                 # seul écart voulu : true / false
+
+
+for f in sorted(glob.glob(os.path.join(ICI, "anglais", "*.parle"))):
+    fr = os.path.join(ICI, "..", "exemples", os.path.basename(f))
+    with tempfile.TemporaryDirectory() as d:
+        fr2 = os.path.join(d, os.path.basename(f))
+        with open(fr2, "w", encoding="utf-8") as g:                  # même numérotation de lignes
+            g.write("langue française\n" + open(fr, encoding="utf-8").read())
+        egal = all(cpp(fr2, c) == cpp(f, c) for c in ("pc", "carte"))
+    nom = "anglais/" + os.path.basename(f)
+    if egal:
+        ok += 1; print(f"  ok   {nom} (même C++ qu'en français)")
+    else:
+        ko += 1; print(f"  ÉCHEC {nom} : le C++ diffère de la version française")
 print(f"\n{ok} réussis, {ko} échoués")
 sys.exit(1 if ko else 0)

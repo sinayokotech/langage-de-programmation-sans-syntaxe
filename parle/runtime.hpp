@@ -156,7 +156,11 @@ template <class T> static bool operator!=(const Liste<T>& a, const Liste<T>& b) 
 // ---------------------------------------------------------------- conversions en texte
 static Texte vers_texte(const Texte& t) { return t; }
 static Texte vers_texte(const char* s) { return Texte(s); }
+#ifdef PA_ANGLAIS
+static Texte vers_texte(bool b) { return Texte(b ? "true" : "false"); }
+#else
 static Texte vers_texte(bool b) { return Texte(b ? "vrai" : "faux"); }
+#endif
 static Texte vers_texte(ent v) { char b[24]; pa_itoa(v, b); return Texte(b); }
 static Texte vers_texte(int v) { return vers_texte((ent)v); }
 static Texte vers_texte(dec x) {
@@ -228,8 +232,8 @@ static bool pa_txt_dec(const Texte& t, dec* out) {
 static ent pa_en_entier(const Texte& t, int l) { ent v; if (!pa_txt_ent(t, &v)) pa_fatal(l, "\"", t.c(), "\" n'est pas un nombre entier"); return v; }
 static dec pa_en_decimal(const Texte& t, int l) { dec v; if (!pa_txt_dec(t, &v)) pa_fatal(l, "\"", t.c(), "\" n'est pas un nombre"); return v; }
 static bool pa_en_booleen(const Texte& t, int l) {
-  if (t == Texte("vrai") || t == Texte("oui") || t == Texte("1")) return true;
-  if (t == Texte("faux") || t == Texte("non") || t == Texte("0")) return false;
+  if (t == Texte("vrai") || t == Texte("oui") || t == Texte("1") || t == Texte("true") || t == Texte("yes")) return true;
+  if (t == Texte("faux") || t == Texte("non") || t == Texte("0") || t == Texte("false") || t == Texte("no")) return false;
   pa_fatal(l, "\"", t.c(), "\" n'est ni vrai ni faux"); return false;
 }
 
@@ -260,9 +264,9 @@ static dec pa_demander_decimal(const Texte& q, int l) {
 static bool pa_demander_booleen(const Texte& q, int l) {
   while (true) {
     pa_sortie(q.c()); Texte s = pa_lire_ligne(l);
-    if (s == Texte("oui") || s == Texte("vrai") || s == Texte("o")) return true;
-    if (s == Texte("non") || s == Texte("faux") || s == Texte("n")) return false;
-    pa_sortie("Réponds par oui ou non.\n");
+    if (s == Texte("oui") || s == Texte("vrai") || s == Texte("o") || s == Texte("yes") || s == Texte("y") || s == Texte("true")) return true;
+    if (s == Texte("non") || s == Texte("faux") || s == Texte("n") || s == Texte("no") || s == Texte("false")) return false;
+    pa_sortie("Réponds par oui ou non (yes / no).\n");
   }
 }
 

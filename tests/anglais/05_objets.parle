@@ -1,0 +1,32 @@
+language english
+# Types (like classes in Java / C++)
+type Compte
+    titulaire is a text
+    solde is a decimal with value 0
+    historique is a list of texts
+
+    function déposer takes montant decimal
+        check montant is greater than 0 else "un dépôt doit être positif"
+        add montant to solde
+        add "dépôt " plus montant to historique
+    end
+
+    function retirer_argent takes montant decimal returns boolean
+        if montant is greater than solde then
+            add "refus " plus montant to historique
+            return false
+        end
+        remove montant from solde
+        add "retrait " plus montant to historique
+        return true
+    end
+end
+
+c = new Compte with titulaire = "Ada"
+c.déposer(150)
+if not c.retirer_argent(500) then print: Retrait refusé : solde insuffisant
+c.retirer_argent(40.5)
+print: {titulaire of c} a {solde of c} euros
+for each ligne in historique of c
+    print: - {ligne}
+end

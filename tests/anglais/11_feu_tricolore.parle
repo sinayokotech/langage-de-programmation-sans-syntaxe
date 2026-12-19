@@ -1,0 +1,19 @@
+language english
+rouge = 2
+orange = 3
+vert = 4
+pin rouge as output
+pin orange as output
+pin vert as output
+
+function phase takes b integer, durée integer
+    turn on pin b
+    wait durée seconds
+    turn off pin b
+end
+
+repeat forever
+    phase(vert, 3)
+    phase(orange, 1)
+    phase(rouge, 3)
+end
