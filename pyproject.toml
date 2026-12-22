@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "parle-langage"
 version = "1.0.0"
 description = "PARLE : un langage de programmation compilé, en français, pour PC et microcontrôleurs (Arduino, ESP32, STM32)"
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.9"
 dependencies = []
 keywords = ["langage", "français", "compilateur", "arduino", "stm32", "esp32", "enseignement"]
@@ -27,7 +28,6 @@ classifiers = [
   "Natural Language :: French",
   "Topic :: Software Development :: Compilers",
   "Topic :: Education",
-  "License :: OSI Approved :: MIT License",
 ]
 
 [project.urls]
@@ -40,7 +40,8 @@ Issues = "https://github.com/sinayokotech/langage-de-programmation-sans-syntaxe/
 parle = "parle.compilateur:main"
 
 [tool.setuptools]
-packages = ["parle"]
+packages = ["parle", "parle.biblio"]
 
 [tool.setuptools.package-data]
-parle = ["runtime.hpp", "biblio/*.parle"]
+parle = ["runtime.hpp"]
+"parle.biblio" = ["*.parle"]
