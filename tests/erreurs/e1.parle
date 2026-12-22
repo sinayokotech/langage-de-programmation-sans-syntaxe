@@ -1,0 +1,3 @@
+# attendu : la valeur rangée doit être un entier
+x = 5
+x = "texte"

@@ -1,0 +1,4 @@
+language english
+print: Hello world
+name = "Ada"
+print: Hello {name}, 2 + 3 = {2 plus 3}

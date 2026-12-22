@@ -1,0 +1,42 @@
+{
+  "name": "parle-langage",
+  "displayName": "PARLE — programmer en français",
+  "description": "Coloration syntaxique et commandes pour le langage PARLE",
+  "version": "1.0.0",
+  "publisher": "parle",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "parle",
+        "aliases": [
+          "PARLE",
+          "parle"
+        ],
+        "extensions": [
+          ".parle"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "parle",
+        "scopeName": "source.parle",
+        "path": "./syntaxes/parle.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "parle",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+build/
+dist/
+*.egg-info/
+*.hex
+/exemples/*/
+.venv/
+*.vsix
+!/exemples/english/

@@ -1,0 +1,2 @@
+# attendu : impossible de comparer un texte et un entier
+si "a" = 3 alors écrire 1

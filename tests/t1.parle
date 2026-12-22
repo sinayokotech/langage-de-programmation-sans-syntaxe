@@ -1,0 +1,31 @@
+écrire : Bonjour le monde
+calculer : factorielle de 5
+x = 7
+y = 2.5
+écrire x fois y
+écrire : x vaut {x} et le double est {x fois 2}
+nom = "Ada"
+écrire "Salut " plus nom
+si x est supérieur à 5 et y est inférieur à 3 alors
+    écrire : ok condition
+sinon
+    écrire : pas ok
+fin
+si x est pair alors écrire : pair
+sinon écrire : impair
+pour i de 1 à 3
+    écrire i
+fin
+compteur = 0
+tant que compteur < 3
+    augmenter compteur
+fin
+écrire : compteur = {compteur}
+répéter 2 fois
+    écrire : hop
+fin
+écrire 10 divisé par 4
+écrire 10 divisé entièrement par 4
+écrire 2 puissance 10
+écrire racine de 16
+écrire : hasard ok = {au hasard entre 1 et 6 est entre 1 et 6}

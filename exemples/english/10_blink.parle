@@ -1,0 +1,8 @@
+language english
+set the led as output
+repeat forever
+    turn on the led
+    wait 500 ms
+    turn off the led
+    wait 500 ms
+end

@@ -1,0 +1,8 @@
+celsius = 37.5
+fahrenheit = celsius fois 9 divisé par 5 plus 32
+écrire : {celsius} °C = {fahrenheit} °F
+secondes = 3725
+heures = secondes divisé entièrement par 3600
+minutes = (secondes modulo 3600) divisé entièrement par 60
+reste = secondes modulo 60
+écrire : {secondes} s = {heures} h {minutes} min {reste} s

@@ -1,0 +1,19 @@
+# Utiliser une bibliothèque Arduino existante (Servo) avec du C++ direct
+utiliser la bibliothèque "Servo.h"
+code C++ global
+Servo moteur;
+fin
+
+code C++
+moteur.attach(9);
+fin
+
+angle = 0
+répéter toujours
+    pour angle de 0 à 180 pas de 10
+        code C++
+        moteur.write(v_angle);
+        fin
+        attendre 50 ms
+    fin
+fin

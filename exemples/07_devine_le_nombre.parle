@@ -1,0 +1,11 @@
+secret = au hasard entre 1 et 100
+essais = 0
+proposition = 0
+écrire : J'ai choisi un nombre entre 1 et 100.
+tant que proposition est différent de secret
+    demander un entier "Ta proposition ? " dans proposition
+    augmenter essais
+    si proposition est inférieur à secret alors écrire : Plus grand !
+    sinon si proposition est supérieur à secret alors écrire : Plus petit !
+fin
+écrire : Bravo, trouvé en {essais} essais.

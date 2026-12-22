@@ -1,0 +1,5 @@
+# attendu : attend 1 valeur(s)
+fonction f prend n entier renvoie entier
+  retourner n
+fin
+écrire f(1, 2)

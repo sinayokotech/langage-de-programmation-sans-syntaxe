@@ -1,0 +1,35 @@
+name: Tests
+
+on: [push, pull_request]
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.9", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Installer PARLE
+        run: pip install .
+      - name: Lancer les tests
+        run: python tests/lancer_tests.py
+
+  arduino-uno:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils AVR
+        run: sudo apt-get update && sudo apt-get install -y gcc-avr avr-libc
+      - name: Core Arduino AVR
+        run: git clone --depth 1 https://github.com/arduino/ArduinoCore-avr.git /tmp/core
+      - name: Compiler les exemples pour Arduino Uno
+        run: |
+          for f in exemples/1[0-2]_*.parle exemples/05_objets.parle; do
+            echo "== $f"; tests/compiler_uno.sh "$f" /tmp/core
+          done

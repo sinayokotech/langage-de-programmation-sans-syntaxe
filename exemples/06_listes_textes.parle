@@ -1,0 +1,15 @@
+notes = [12, 15.5, 9, 18, 11]
+écrire : Notes : {notes}
+écrire : Moyenne : {moyenne de notes}, meilleure : {maximum de notes}
+trier notes dans l'ordre décroissant
+écrire : Classement : {notes}
+
+phrase = "le langage parle est simple et précis"
+mots = découper phrase par " "
+écrire : {taille de mots} mots
+plus_long = ""
+pour chaque m dans mots
+    si taille de m est supérieur à taille de plus_long alors plus_long = m
+fin
+écrire : Mot le plus long : {majuscules de plus_long}
+écrire joindre mots avec "-"

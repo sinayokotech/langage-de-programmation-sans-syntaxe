@@ -1,0 +1,6 @@
+# attendu : n'a pas de champ « z »
+type Point
+  x est un entier
+fin
+p est un Point
+écrire z de p

@@ -1,0 +1,12 @@
+# Variateur PWM sur la LED d'une carte STM32 Nucleo (PA5)
+broche PA5 en sortie
+répéter toujours
+    pour lum de 0 à 255 pas de 5
+        écrire lum sur broche PA5
+        attendre 10 ms
+    fin
+    pour lum de 255 à 0 pas de -5
+        écrire lum sur broche PA5
+        attendre 10 ms
+    fin
+fin

@@ -1,0 +1,35 @@
+6765
+7
+Bonjour Grace !
+Bonjour Linus !
+Point(x : 1, y : 2)
+R2 en Point(x : 7.5, y : 0)
+vitesse = 12
+Point(x : 0, y : 9)
+[12, 15, 9, 18]
+taille 4, somme 54, moyenne 13.5
+max 18, min 9
+[9, 12, 15, 18]
+[18, 15, 12, 9]
+15
+100
+[7, 100, 12, 9]
+contient 100
+4
+7 100 12 9 
+robot3 -> 7
+robot2 -> 8
+robot1 -> 9
+[Le chat, le chien, la souris]
+3
+ÉLÈVE
+Le chat / le chien / la souris
+Le tigre, le chien, la souris
+é
+3
+chat
+43
+33
+[ligne 1, ligne 2, ]
+existe
+fin des tests

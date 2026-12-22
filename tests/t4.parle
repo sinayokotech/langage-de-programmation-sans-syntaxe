@@ -1,0 +1,53 @@
+demander un texte "Nom ? " dans nom
+demander un entier "Âge ? " dans age
+demander un décimal "Taille ? " dans taille
+demander un booléen "Content ? " dans content
+écrire : {nom} a {age} ans, mesure {taille} m, content : {content}
+si nom n'est pas égal à "Bob" alors écrire : pas Bob
+si nom ne contient pas "z" alors écrire : pas de z
+mots = liste vide de textes
+si mots est vide alors écrire : vide
+matrice = [[1, 2], [3, 4]]
+écrire élément 2 de élément 2 de matrice
+écrire matrice[1][2]
+pour i de 10 à 1 pas de -3
+    si i est égal à 4 alors continuer
+    écrire i
+fin
+n = 0
+tant que vrai
+    augmenter n de 5
+    si n est supérieur ou égal à 20 alors sortir
+fin
+écrire n
+écrire plus grand entre 3 et 8.5
+écrire liste de 1, 2, 3
+x = -7
+écrire valeur absolue de x
+écrire arrondi de 2.6
+écrire partie entière de -2.5
+écrire 17 modulo 5
+écrire "abc" < "abd"
+écrire non (3 > 2)
+écrire 0xFF plus 0b101
+s = ""
+pour chaque c dans "été"
+    s = c plus s
+fin
+écrire s
+type Pile
+    elements est une liste de entiers
+    fonction empiler prend v entier
+        ajouter v à elements
+    fin
+    fonction depiler renvoie entier
+        v = dernier élément de elements
+        retirer élément (taille de elements) de elements
+        retourner v
+    fin
+fin
+p est une Pile
+p.empiler(1)
+p.empiler(2)
+écrire p.depiler()
+écrire p

@@ -1,0 +1,15 @@
+# Écrit un fichier CSV puis le relit et calcule des statistiques
+écrire "nom,note\nAda,17\nLinus,12\nGrace,19\n" dans le fichier "notes.csv"
+
+contenu = lire fichier "notes.csv"
+total = 0
+nombre = 0
+pour chaque ligne dans lignes de contenu
+    si ligne est vide ou ligne contient "nom" alors continuer
+    champs = découper ligne par ","
+    note = élément 2 de champs en entier
+    écrire : {élément 1 de champs} : {note}/20
+    ajouter note à total
+    augmenter nombre
+fin
+écrire : Moyenne de la classe : {total divisé par nombre}

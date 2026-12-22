@@ -1,0 +1,31 @@
+# Types (comme les classes en Java / C++)
+type Compte
+    titulaire est un texte
+    solde est un décimal valant 0
+    historique est une liste de textes
+
+    fonction déposer prend montant décimal
+        vérifier montant est supérieur à 0 sinon "un dépôt doit être positif"
+        ajouter montant à solde
+        ajouter "dépôt " plus montant à historique
+    fin
+
+    fonction retirer_argent prend montant décimal renvoie booléen
+        si montant est supérieur à solde alors
+            ajouter "refus " plus montant à historique
+            retourner faux
+        fin
+        retirer montant de solde
+        ajouter "retrait " plus montant à historique
+        retourner vrai
+    fin
+fin
+
+c = nouveau Compte avec titulaire = "Ada"
+c.déposer(150)
+si non c.retirer_argent(500) alors écrire : Retrait refusé : solde insuffisant
+c.retirer_argent(40.5)
+écrire : {titulaire de c} a {solde de c} euros
+pour chaque ligne dans historique de c
+    écrire : - {ligne}
+fin

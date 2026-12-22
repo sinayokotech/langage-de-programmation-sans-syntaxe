@@ -1,0 +1,3 @@
+# attendu : la clé Zoé n'existe pas
+d = dictionnaire de "Ada" vers 1
+écrire d["Zoé"]

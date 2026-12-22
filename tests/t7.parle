@@ -1,0 +1,34 @@
+utiliser "maths"
+utiliser "textes"
+utiliser "listes"
+utiliser "temps"
+utiliser "electronique"
+
+écrire pgcd(84, 36), ppcm(4, 6), est_premier(97), est_premier(91)
+écrire borner(150, 0, 100), convertir_echelle(512, 0, 1023, 0, 100)
+écrire arrondir(3.14159, 2), arrondir(radians_vers_degres(pi), 0), distance(0, 0, 3, 4)
+écrire commence_par("bonjour", "bon"), finit_par("bonjour", "jour"), finit_par("a", "abc")
+écrire inverser_texte("parle"), compter_dans("le chat et le rat", "le"), repeter_texte("ab", 3)
+écrire est_un_entier("-42"), est_un_entier("4a"), completer_gauche("7", 3, "0"), capitaliser("élan")
+écrire est_palindrome("Esope reste ici et se repose")
+écrire plage(1, 5), sans_doublons([3, 1, 3, 2, 1]), compter([1, 2, 1], 1)
+écrire mediane([5, 1, 3]), mediane([4, 1, 3, 2]), ecart_type([2, 4, 4, 4, 5, 5, 7, 9])
+écrire taille de melanger(plage(1, 10)), somme de melanger(plage(1, 10)), debut_de_liste([1, 2, 3], 2)
+écrire formater_duree(75500), formater_duree(3725000), formater_duree(999)
+c est un Chronometre
+c.demarrer()
+attendre 20 ms
+si c.ecoule_ms() est supérieur ou égal à 20 alors écrire : chrono ok
+l = nouveau Led avec numero = 9
+l.preparer()
+l.clignoter(1, 1)
+f = nouveau FiltreMoyenne avec taille_max = 3
+pour chaque v dans [10, 20, 30, 40]
+    f.ajouter_mesure(v)
+fin
+écrire f.moyenne_filtree(), lm35_en_celsius(62), en_pourcentage(1023), en_volts(1023, 3.3)
+essayer
+    écrire borner(1, 5, 0)
+sinon
+    écrire message d'erreur
+fin

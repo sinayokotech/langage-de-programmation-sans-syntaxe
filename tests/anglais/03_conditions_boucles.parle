@@ -1,0 +1,29 @@
+language english
+température = 52
+
+if température is greater than 50 then
+    print: Alerte surchauffe : {température} °C
+else if température is less than 0 then
+    print: Risque de gel
+else
+    print: Température normale
+end
+
+for i from 1 to 15
+    if i is a multiple of 15 then print: FizzBuzz
+    else if i is a multiple of 3 then print: Fizz
+    else if i is a multiple of 5 then print: Buzz
+    else print i
+end
+
+n = 27
+étapes = 0
+while n is different from 1
+    if n is even then
+        n = n div 2
+    else
+        n = 3 times n plus 1
+    end
+    increase étapes
+end
+print: Suite de Syracuse de 27 : {étapes} étapes

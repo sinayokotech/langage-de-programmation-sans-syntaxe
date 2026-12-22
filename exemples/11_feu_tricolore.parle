@@ -1,0 +1,18 @@
+rouge = 2
+orange = 3
+vert = 4
+broche rouge en sortie
+broche orange en sortie
+broche vert en sortie
+
+fonction phase prend b entier, durée entier
+    allumer broche b
+    attendre durée secondes
+    éteindre broche b
+fin
+
+répéter toujours
+    phase(vert, 3)
+    phase(orange, 1)
+    phase(rouge, 3)
+fin

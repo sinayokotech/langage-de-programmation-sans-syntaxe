@@ -1,0 +1,21 @@
+language english
+function est_premier takes n integer returns boolean
+    if n is less than 2 then return false
+    for d from 2 to n
+        if d times d is greater than n then break
+        if n is a multiple of d then return false
+    end
+    return true
+end
+
+function pgcd takes x integer, y integer returns integer
+    if y is equal to 0 then return x
+    return pgcd(y, x modulo y)
+end
+
+premiers = empty list of integers
+for n from 1 to 50
+    if est_premier(n) then add n to premiers
+end
+print: Nombres premiers jusqu'à 50 : {premiers}
+print: PGCD de 84 et 36 = {pgcd(84, 36)}

@@ -1,0 +1,9 @@
+n = 7
+pour i de 1 à 10
+    écrire : {n} x {i} = {n fois i}
+fin
+somme_ = 0
+pour i de 1 à 100
+    ajouter i à somme_
+fin
+écrire : Somme de 1 à 100 = {somme_}

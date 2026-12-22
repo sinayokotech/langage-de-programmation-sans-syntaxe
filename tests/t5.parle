@@ -1,0 +1,29 @@
+type Point
+    x est un entier
+    y est un entier
+fin
+type Robot
+    nom est un texte
+    vitesse est un entier valant 10
+    position est un Point
+    fonction accélérer prend delta entier
+        ajouter delta à vitesse
+    fin
+fin
+r = nouveau Robot avec nom = "R2"
+r.accélérer(5)
+accélérer de r avec 5
+x de position de r = 3
+écrire r
+écrire r.vitesse
+notes = [12, 15, 9]
+retirer 15 de notes
+écrire notes
+lire broche 2 dans b
+écrire haut sur broche 7
+attendre 10 microsecondes
+écrire nettoyer de "  a b  " plus "|"
+si 9 est divisible par 3 alors écrire : divisible
+seuil est un décimal valant 2.5
+ok = 3 est entre 1 et 10
+écrire ok, seuil

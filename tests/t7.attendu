@@ -1,0 +1,17 @@
+12 12 vrai faux
+100 50.0488758553
+3.14 180 5
+vrai vrai faux
+elrap 2 ababab
+vrai faux 007 Élan
+vrai
+[1, 2, 3, 4, 5] [3, 1, 2] 2
+3 2.5 2
+10 55 [1, 2]
+1 min 15 s 1 h 2 min 5 s 0 s
+chrono ok
+  [carte] broche 9 : mode OUTPUT
+  [carte] broche 9 : ALLUMÉE (haut)
+  [carte] broche 9 : éteinte (bas)
+30 30.303030303 100 3.3
+borner : mini doit être inférieur ou égal à maxi

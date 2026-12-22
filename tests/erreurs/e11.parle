@@ -1,0 +1,3 @@
+# attendu : est une constante
+constante MAX = 3
+MAX = 4

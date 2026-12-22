@@ -1,0 +1,89 @@
+# ============================================================
+#  Bibliothèque standard PARLE : maths
+#  utiliser "maths"
+# ============================================================
+
+# Plus grand commun diviseur (algorithme d'Euclide)
+fonction pgcd prend x entier, y entier renvoie entier
+    x = valeur absolue de x
+    y = valeur absolue de y
+    tant que y est différent de 0
+        r = x modulo y
+        x = y
+        y = r
+    fin
+    retourner x
+fin
+
+# Plus petit commun multiple
+fonction ppcm prend x entier, y entier renvoie entier
+    si x est égal à 0 ou y est égal à 0 alors retourner 0
+    retourner valeur absolue de (x fois y) divisé entièrement par pgcd(x, y)
+fin
+
+# Vrai si n est un nombre premier
+fonction est_premier prend n entier renvoie booléen
+    si n est inférieur à 2 alors retourner faux
+    si n est inférieur à 4 alors retourner vrai
+    si n est pair alors retourner faux
+    diviseur = 3
+    tant que diviseur fois diviseur est inférieur ou égal à n
+        si n est un multiple de diviseur alors retourner faux
+        augmenter diviseur de 2
+    fin
+    retourner vrai
+fin
+
+# -1, 0 ou 1 selon le signe
+fonction signe prend x décimal renvoie entier
+    si x est supérieur à 0 alors retourner 1
+    si x est inférieur à 0 alors retourner -1
+    retourner 0
+fin
+
+# Ramène x dans l'intervalle [mini, maxi]
+fonction borner prend x décimal, mini décimal, maxi décimal renvoie décimal
+    vérifier mini est inférieur ou égal à maxi sinon "borner : mini doit être inférieur ou égal à maxi"
+    si x est inférieur à mini alors retourner mini
+    si x est supérieur à maxi alors retourner maxi
+    retourner x
+fin
+
+# Même chose pour les entiers
+fonction borner_entier prend x entier, mini entier, maxi entier renvoie entier
+    vérifier mini est inférieur ou égal à maxi sinon "borner_entier : mini doit être inférieur ou égal à maxi"
+    si x est inférieur à mini alors retourner mini
+    si x est supérieur à maxi alors retourner maxi
+    retourner x
+fin
+
+# Change d'échelle (comme map() en Arduino) : convertir_echelle(512, 0, 1023, 0, 100) = 50.05
+fonction convertir_echelle prend x décimal, de_min décimal, de_max décimal, vers_min décimal, vers_max décimal renvoie décimal
+    vérifier de_max est différent de de_min sinon "convertir_echelle : l'intervalle de départ est vide"
+    retourner vers_min plus (x moins de_min) fois (vers_max moins vers_min) divisé par (de_max moins de_min)
+fin
+
+fonction degres_vers_radians prend angle décimal renvoie décimal
+    retourner angle fois pi divisé par 180
+fin
+
+fonction radians_vers_degres prend angle décimal renvoie décimal
+    retourner angle fois 180 divisé par pi
+fin
+
+# Arrondi à un nombre de décimales : arrondir(3.14159, 2) = 3.14
+fonction arrondir prend x décimal, decimales entier renvoie décimal
+    vérifier decimales est supérieur ou égal à 0 sinon "arrondir : nombre de décimales négatif"
+    facteur = 10.0 puissance decimales
+    retourner (arrondi de (x fois facteur)) divisé par facteur
+fin
+
+# Distance entre deux points du plan
+fonction distance prend x1 décimal, y1 décimal, x2 décimal, y2 décimal renvoie décimal
+    retourner racine de (carré de (x2 moins x1) plus carré de (y2 moins y1))
+fin
+
+# Vrai si deux décimaux sont égaux à une tolérance près
+fonction presque_egal prend x décimal, y décimal, tolerance décimal renvoie booléen
+    retourner valeur absolue de (x moins y) est inférieur ou égal à tolerance
+fin

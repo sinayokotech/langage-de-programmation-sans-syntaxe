@@ -1,0 +1,16 @@
+language english
+notes = [12, 15.5, 9, 18, 11]
+print: Notes : {notes}
+print: Moyenne : {average of notes}, meilleure : {maximum of notes}
+sort notes in descending order
+print: Classement : {notes}
+
+phrase = "le langage parle est simple et précis"
+mots = split phrase by " "
+print: {length of mots} mots
+plus_long = ""
+for each m in mots
+    if length of m is greater than length of plus_long then plus_long = m
+end
+print: Mot le plus long : {uppercase of plus_long}
+print join mots with "-"

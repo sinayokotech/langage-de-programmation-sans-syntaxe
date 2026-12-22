@@ -1,0 +1,17 @@
+{Ada : 37, Linus : 54, Grace : 85}
+Linus a 54 ans
+3
+Grace est là
+[Ada, Grace]
+[37, 85]
+- Ada : 37
+- Grace : 85
+{le : 3, chat : 1, et : 2, chien : 1, rat : 1}
+{maths : [12, 15, 18]}
+avant
+Erreur rattrapée (ligne 32) : "abc" n'est pas un nombre entier
+4
+-> on ne divise pas par zéro, voyons
+2
+la clé Personne n'existe pas dans le dictionnaire
+fin

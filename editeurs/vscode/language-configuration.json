@@ -1,0 +1,13 @@
+{
+  "comments": { "lineComment": "#" },
+  "brackets": [["(", ")"], ["[", "]"]],
+  "autoClosingPairs": [
+    { "open": "(", "close": ")" }, { "open": "[", "close": "]" },
+    { "open": "\"", "close": "\"", "notIn": ["string"] }, { "open": "{", "close": "}", "notIn": [] }
+  ],
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*((si|tant que|pour|répéter|repeter|fonction|type|essayer|quand|toutes les|code C\\+\\+)\\b.*|sinon.*)$",
+    "decreaseIndentPattern": "^\\s*(fin|sinon)\\b"
+  },
+  "wordPattern": "[\\p{L}_][\\p{L}\\p{N}_]*"
+}
