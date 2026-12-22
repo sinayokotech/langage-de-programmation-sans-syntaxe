@@ -12,5 +12,10 @@ avr-gcc $FL -x assembler-with-cpp -c $CORE/cores/arduino/wiring_pulse.S -o $B/wp
 avr-g++ $FL -std=gnu++11 -fno-exceptions -fno-threadsafe-statics -Wall -c $B/prog.cpp -o $B/prog.o
 avr-gcc -mmcu=atmega328p -Os -Wl,--gc-sections $B/*.o -o $B/prog.elf -lm
 avr-objcopy -O ihex -R .eeprom $B/prog.elf "${PROG%.parle}.hex"
-avr-size --mcu=atmega328p -C $B/prog.elf | grep -E "Program|Data"
+# les binutils récents n'ont plus « -C » : on calcule alors la taille nous-mêmes
+if avr-size --mcu=atmega328p -C $B/prog.elf > $B/taille.txt 2>/dev/null; then
+  grep -E "Program|Data" $B/taille.txt
+else
+  avr-size $B/prog.elf | awk 'NR==2 {printf "Program: %6d bytes (%.1f%% Full)\nData:    %6d bytes (%.1f%% Full)\n", $1+$2, ($1+$2)*100/32768, $2+$3, ($2+$3)*100/2048}'
+fi
 rm -rf $B
