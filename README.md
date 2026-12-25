@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sinayokotech/langage-de-programmation-sans-syntaxe/main/docs/images/logo.png" alt="Logo PARLE" width="240">
+  <img src="https://raw.githubusercontent.com/BanzoWorld/langage-de-programmation-sans-syntaxe/main/docs/images/logo.png" alt="Logo PARLE" width="240">
 </p>
 
 <h1 align="center">PARLE</h1>
@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://pypi.org/project/parle-langage/"><img src="https://img.shields.io/pypi/v/parle-langage" alt="version"></a>
   <a href="https://pypi.org/project/parle-langage/"><img src="https://img.shields.io/pypi/pyversions/parle-langage" alt="Python"></a>
-  <a href="https://github.com/sinayokotech/langage-de-programmation-sans-syntaxe/actions/workflows/tests.yml"><img src="https://github.com/sinayokotech/langage-de-programmation-sans-syntaxe/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+  <a href="https://github.com/BanzoWorld/langage-de-programmation-sans-syntaxe/actions/workflows/tests.yml"><img src="https://github.com/BanzoWorld/langage-de-programmation-sans-syntaxe/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-green" alt="licence MIT"></a>
 </p>
 
@@ -35,7 +35,7 @@ parle lancer bonjour.parle
 Il faut aussi un compilateur C++ (g++ ou clang++) : voir [installation](docs/installation.md).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sinayokotech/langage-de-programmation-sans-syntaxe/main/docs/images/demo.svg" alt="Démo dans le terminal" width="100%">
+  <img src="https://raw.githubusercontent.com/BanzoWorld/langage-de-programmation-sans-syntaxe/main/docs/images/demo.svg" alt="Démo dans le terminal" width="100%">
 </p>
 
 ## À quoi ça ressemble

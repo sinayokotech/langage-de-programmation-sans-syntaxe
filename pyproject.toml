@@ -31,10 +31,10 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/sinayokotech/langage-de-programmation-sans-syntaxe"
-Documentation = "https://github.com/sinayokotech/langage-de-programmation-sans-syntaxe/blob/main/docs/reference.md"
-Cours = "https://github.com/sinayokotech/langage-de-programmation-sans-syntaxe/blob/main/cours/README.md"
-Issues = "https://github.com/sinayokotech/langage-de-programmation-sans-syntaxe/issues"
+Homepage = "https://github.com/BanzoWorld/langage-de-programmation-sans-syntaxe"
+Documentation = "https://github.com/BanzoWorld/langage-de-programmation-sans-syntaxe/blob/main/docs/reference.md"
+Cours = "https://github.com/BanzoWorld/langage-de-programmation-sans-syntaxe/blob/main/cours/README.md"
+Issues = "https://github.com/BanzoWorld/langage-de-programmation-sans-syntaxe/issues"
 
 [project.scripts]
 parle = "parle.compilateur:main"
